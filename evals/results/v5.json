@@ -1,0 +1,553 @@
+[
+  {
+    "id": "T01",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 5.63,
+    "status": "done",
+    "trace_path": "logs/run_1794154404.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T02",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 2.9,
+    "status": "done",
+    "trace_path": "logs/run_1794154410.jsonl",
+    "details": {
+      "tools": [
+        "read_json"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T03",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 7.53,
+    "status": "done",
+    "trace_path": "logs/run_1794154413.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T04",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 9.47,
+    "status": "done",
+    "trace_path": "logs/run_1794154420.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T05",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 5.32,
+    "status": "done",
+    "trace_path": "logs/run_1794154430.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T06",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 4.3,
+    "status": "done",
+    "trace_path": "logs/run_1794154435.jsonl",
+    "details": {
+      "tools": [
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T07",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 9.42,
+    "status": "done",
+    "trace_path": "logs/run_1794154440.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T08",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 9.01,
+    "status": "done",
+    "trace_path": "logs/run_1794154449.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T09",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 10.84,
+    "status": "done",
+    "trace_path": "logs/run_1794154458.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T10",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 10.57,
+    "status": "done",
+    "trace_path": "logs/run_1794154469.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T11",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 8.08,
+    "status": "done",
+    "trace_path": "logs/run_1794154479.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T12",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 12.29,
+    "status": "done",
+    "trace_path": "logs/run_1794154488.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T13",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 10.94,
+    "status": "done",
+    "trace_path": "logs/run_1794154500.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T14",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 8.95,
+    "status": "done",
+    "trace_path": "logs/run_1794154511.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "read_csv",
+        "clean",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T15",
+    "category": "坑数据",
+    "passed": false,
+    "reason": "error_type_in:期望['empty_file', 'csv_empty']，实际unrecoverable",
+    "duration_s": 2.43,
+    "status": "failed",
+    "trace_path": "logs/run_1794154520.jsonl",
+    "details": {
+      "tools": [
+        "read_csv"
+      ],
+      "first_turn_status": "failed"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T16",
+    "category": "坑数据",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 3.01,
+    "status": "done",
+    "trace_path": "logs/run_1794154522.jsonl",
+    "details": {
+      "tools": [
+        "read_csv"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T17",
+    "category": "坑数据",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 4.57,
+    "status": "done",
+    "trace_path": "logs/run_1794154525.jsonl",
+    "details": {
+      "tools": [
+        "read_csv"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T18",
+    "category": "坑数据",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 8.16,
+    "status": "done",
+    "trace_path": "logs/run_1794154530.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T19",
+    "category": "坑数据",
+    "passed": false,
+    "reason": "error_type_in:期望['invalid_input', 'not_a_list']，实际unrecoverable",
+    "duration_s": 11.09,
+    "status": "failed",
+    "trace_path": "logs/run_1794154538.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "read_json",
+        "clean"
+      ],
+      "first_turn_status": "failed"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T20",
+    "category": "坑数据",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 11.13,
+    "status": "done",
+    "trace_path": "logs/run_1794154549.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T21",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 0.58,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": [],
+      "first_turn_status": "need_clarification"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T22",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 0.64,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": [],
+      "first_turn_status": "need_clarification"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T23",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 2.6,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": [],
+      "first_turn_status": "need_clarification"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T24",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 1.21,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": [],
+      "first_turn_status": "need_clarification"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T25",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 0.95,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": [],
+      "first_turn_status": "need_clarification"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T26",
+    "category": "需自纠错",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 2.71,
+    "status": "need_clarification",
+    "trace_path": "logs/run_1794154566.jsonl",
+    "details": {
+      "tools": [
+        "read_csv"
+      ],
+      "first_turn_status": "need_clarification"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T27",
+    "category": "需自纠错",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 10.9,
+    "status": "done",
+    "trace_path": "logs/run_1794154569.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T28",
+    "category": "需自纠错",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 8.38,
+    "status": "done",
+    "trace_path": "logs/run_1794154580.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T29",
+    "category": "需自纠错",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 9.29,
+    "status": "done",
+    "trace_path": "logs/run_1794154588.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T30",
+    "category": "需自纠错",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 18.59,
+    "status": "done",
+    "trace_path": "logs/run_1794154597.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "write_file",
+        "write_file",
+        "read_csv",
+        "write_file",
+        "read_csv",
+        "clean",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T31",
+    "category": "多轮澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 7.98,
+    "status": "done",
+    "trace_path": "logs/run_1794154617.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats"
+      ],
+      "first_turn_status": "need_clarification"
+    },
+    "set": "extension"
+  }
+]

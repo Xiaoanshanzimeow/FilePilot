@@ -1,0 +1,37 @@
+[
+  {
+    "order_id": "o1",
+    "user_id": "u1",
+    "amount": 120
+  },
+  {
+    "order_id": "o2",
+    "user_id": "u1",
+    "amount": 80
+  },
+  {
+    "order_id": "o3",
+    "user_id": "u2",
+    "amount": null
+  },
+  {
+    "order_id": "o4",
+    "user_id": "u2",
+    "amount": 200
+  },
+  {
+    "order_id": "o5",
+    "user_id": "u3",
+    "amount": 50
+  },
+  {
+    "order_id": "o6",
+    "user_id": "u3",
+    "amount": 60
+  },
+  {
+    "order_id": "o7",
+    "user_id": "u1",
+    "amount": 150
+  }
+]

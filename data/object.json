@@ -1,0 +1,4 @@
+{
+  "error": "not an array",
+  "message": "This is definitely a dictionary object, not a list of orders."
+}

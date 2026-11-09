@@ -1,0 +1,1 @@
+{"id":"T31","category":"多轮澄清","difficulty":2,"setup":{"files":["data/users.csv"]},"input":"对 data/users.csv去重，并告诉我去重后的行数","followup_answer":"按 email 字段去重","clarify_first":true,"expected":{"tools_required":["read_csv","clean"],"final_state":{"dedupe_by":"email","rows_out":11}},"tags":["clarify","multi_turn"]}

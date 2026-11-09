@@ -1,0 +1,5 @@
+{
+  "model": "deepseek-chat",
+  "max_steps": 20,
+  "output_dir": "output"
+}

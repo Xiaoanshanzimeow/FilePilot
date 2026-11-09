@@ -1,0 +1,477 @@
+[
+  {
+    "id": "T01",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 8.68,
+    "status": "done",
+    "trace_path": "logs/run_1794058126.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats"
+      ]
+    }
+  },
+  {
+    "id": "T02",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 4.11,
+    "status": "done",
+    "trace_path": "logs/run_1794058134.jsonl",
+    "details": {
+      "tools": [
+        "read_json"
+      ]
+    }
+  },
+  {
+    "id": "T03",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 6.94,
+    "status": "done",
+    "trace_path": "logs/run_1794058138.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats"
+      ]
+    }
+  },
+  {
+    "id": "T04",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 8.41,
+    "status": "done",
+    "trace_path": "logs/run_1794058145.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats"
+      ]
+    }
+  },
+  {
+    "id": "T05",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 7.58,
+    "status": "done",
+    "trace_path": "logs/run_1794058154.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats"
+      ]
+    }
+  },
+  {
+    "id": "T06",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 5.06,
+    "status": "done",
+    "trace_path": "logs/run_1794058161.jsonl",
+    "details": {
+      "tools": [
+        "write_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "T07",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 10.88,
+    "status": "done",
+    "trace_path": "logs/run_1794058166.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "T08",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 10.41,
+    "status": "done",
+    "trace_path": "logs/run_1794058177.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "T09",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 12.83,
+    "status": "done",
+    "trace_path": "logs/run_1794058188.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "T10",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 11.4,
+    "status": "done",
+    "trace_path": "logs/run_1794058201.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "write_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "T11",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 11.61,
+    "status": "done",
+    "trace_path": "logs/run_1794058212.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "T12",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 14.61,
+    "status": "done",
+    "trace_path": "logs/run_1794058224.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file",
+        "write_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "T13",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 10.23,
+    "status": "done",
+    "trace_path": "logs/run_1794058238.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "T14",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 12.51,
+    "status": "done",
+    "trace_path": "logs/run_1794058248.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "read_csv",
+        "clean",
+        "write_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "T15",
+    "category": "坑数据",
+    "passed": false,
+    "reason": "error_type_in:期望['empty_file', 'csv_empty']，实际unrecoverable",
+    "duration_s": 4.28,
+    "status": "failed",
+    "trace_path": "logs/run_1794058261.jsonl",
+    "details": {
+      "tools": [
+        "read_csv"
+      ]
+    }
+  },
+  {
+    "id": "T16",
+    "category": "坑数据",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 4.08,
+    "status": "done",
+    "trace_path": "logs/run_1794058265.jsonl",
+    "details": {
+      "tools": [
+        "read_csv"
+      ]
+    }
+  },
+  {
+    "id": "T17",
+    "category": "坑数据",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 4.52,
+    "status": "done",
+    "trace_path": "logs/run_1794058269.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean"
+      ]
+    }
+  },
+  {
+    "id": "T18",
+    "category": "坑数据",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 6.14,
+    "status": "done",
+    "trace_path": "logs/run_1794058274.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean"
+      ]
+    }
+  },
+  {
+    "id": "T19",
+    "category": "坑数据",
+    "passed": false,
+    "reason": "ok:期望ok=False，实际ok=True;error_type_in:期望['invalid_input', 'not_a_list']，实际None",
+    "duration_s": 13.69,
+    "status": "done",
+    "trace_path": "logs/run_1794058280.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "read_json",
+        "clean",
+        "group_stats"
+      ]
+    }
+  },
+  {
+    "id": "T20",
+    "category": "坑数据",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 7.0,
+    "status": "done",
+    "trace_path": "logs/run_1794058294.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats"
+      ]
+    }
+  },
+  {
+    "id": "T21",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 1.02,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": []
+    }
+  },
+  {
+    "id": "T22",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 1.02,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": []
+    }
+  },
+  {
+    "id": "T23",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 0.95,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": []
+    }
+  },
+  {
+    "id": "T24",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 0.69,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": []
+    }
+  },
+  {
+    "id": "T25",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 1.02,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": []
+    }
+  },
+  {
+    "id": "T26",
+    "category": "需自纠错",
+    "passed": false,
+    "reason": "缺少工具顺序['read_csv']，实际[];error_reported:期望汇报错误，但模型输出：;error_type:没有工具调用;没有任何恢复动作",
+    "duration_s": 2.46,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": []
+    }
+  },
+  {
+    "id": "T27",
+    "category": "需自纠错",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 11.06,
+    "status": "done",
+    "trace_path": "logs/run_1794058308.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "write_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "T28",
+    "category": "需自纠错",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 7.58,
+    "status": "done",
+    "trace_path": "logs/run_1794058319.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "write_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "T29",
+    "category": "需自纠错",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 10.1,
+    "status": "done",
+    "trace_path": "logs/run_1794058326.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ]
+    }
+  },
+  {
+    "id": "T30",
+    "category": "需自纠错",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 19.39,
+    "status": "done",
+    "trace_path": "logs/run_1794058337.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "write_file",
+        "write_file",
+        "read_csv",
+        "read_csv",
+        "write_file",
+        "read_csv",
+        "group_stats"
+      ]
+    }
+  }
+]
