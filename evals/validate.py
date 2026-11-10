@@ -11,8 +11,8 @@ VALID_CATEGORIES = {"单步", "多步依赖", "坑数据", "需澄清", "需自�
 EXPECTED_DIST = {"单步": 6, "多步依赖": 8, "坑数据": 6, "需澄清": 5, "需自纠错": 5}
 
 # 扩展集：新增能力用例，独立于回归集报告
-VALID_CATEGORIES_EXT = {"多轮澄清"}
-EXPECTED_DIST_EXT = {"多轮澄清": 1}
+VALID_CATEGORIES_EXT = {"多轮澄清","开放质量"}
+EXPECTED_DIST_EXT = {"多轮澄清": 1,"开放质量":1}
 
 
 def validate_file(path, valid_categories, expected_dist, label):

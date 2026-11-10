@@ -4,7 +4,7 @@ import traceback
 from pathlib import Path
 
 from evals.setup import prepare_task,apply_mock_hook
-from evals.checkers import check_task
+from evals.checkers import check_task,load_trace,extract_recovery_events
 from filepilot.agent.loop import run_agent
 
 TASKS=Path("evals/tasks.jsonl")
@@ -15,8 +15,38 @@ def load_tasks(path:Path=TASKS):
     lines=path.read_text(encoding="utf-8").splitlines() #按行拆分，返回字符串列表
     return [json.loads(l) for l in lines if l.strip()]
 
-def run_one(task:dict)->dict:
+def filepilot_target(user_input,user_answer=None,sandbox_context=None):
+    """FilePilot默认target：把run_agent包装成统一契约
+    对上：给run_one，对下接run_agent
+    """
+    return run_agent(user_input,user_answer=user_answer,sandbox_context=sandbox_context)
+
+def collect_metrics(res,passed,duration_s):
+    """把[passed]拆成多维原始值，稳定性留到B阶段填"""
+    trace=load_trace(res.get("trace"))
+    tool_calls=[s for s in trace if s.get("event")=="tool_call"]
+    recovery_events=extract_recovery_events(trace)
+
+    return {
+        "correctness":1 if passed else 0, #正确性（1/0）
+        "robustness":len(recovery_events), #鲁棒性（触发几次纠错）
+        "cost_tool_calls":len(tool_calls), #成本（工具调用次数）
+        "latency_s":duration_s, #延迟
+        "stability":None, #B阶段填
+    }
+#==========假target验证解耦=============
+def fake_target(user_input,user_answer=None,sandbox_context=None):
+    return {
+        "status":"done",
+        "result":"假装完成了",
+        "trace": None
+    }
+#========================================
+def run_one(task:dict,target=None)->dict:
     """跑一条任务，返回结构化结果。任何异常都捕获，不中断整体。"""
+
+    target=target or filepilot_target
+
     started=time.time()
     result={
         "id":task["id"],
@@ -26,14 +56,15 @@ def run_one(task:dict)->dict:
         "duration_s":0,
         "status":"error",
         "trace_path":None,
-        "details":{}
+        "details":{},
+        "metrics":None
     }
 
     try:
         context=prepare_task(task)
 
         #T30得mock需要agent内部配合；先用简化方案，跑完后检查
-        res=run_agent(task["input"],sandbox_context=context)
+        res=target(task["input"],sandbox_context=context)
 
         #记录第一轮的状态
         first_turn_status=res.get("status","unknown")
@@ -41,7 +72,7 @@ def run_one(task:dict)->dict:
         #多轮澄清，第一轮反问后，把用户补充答案喂回去继续第二轮
         followup=task.get("followup_answer")
         if followup:
-            res=run_agent(task["input"],user_answer=followup,sandbox_context=context)
+            res=target(task["input"],user_answer=followup,sandbox_context=context)
 
         result["status"]=res.get("status","unknown")
         result["trace_path"]=res.get("trace")
@@ -65,6 +96,7 @@ def run_one(task:dict)->dict:
         result["details"]={"traceback":traceback.format_exc()}
 
     result["duration_s"]=round(time.time()-started,2)
+    result["metrics"]=collect_metrics(res,passed,result["duration_s"])
     return result
 
 def main():
@@ -73,17 +105,17 @@ def main():
     tasks=load_tasks(TASKS)
     for i,task in enumerate(tasks,1): #默认索引从1开始
         print(f"[回归{i}/{len(tasks)}] {task['id']} [{task['category']}] ...",end="",flush=True)
-        r=run_one(task)
+        r=run_one(task,filepilot_target)
         r["set"]="regression"
         results.append(r)
         mark="PASS" if r["passed"] else "FAIL"
         print(f"{mark} ({r['duration_s']}s) {r['reason'][:80]}")
 
     #扩展集
-    ext_tasks=load_tasks(TASKS_EXT) if TASKS_EXT.exists else []
+    ext_tasks=load_tasks(TASKS_EXT) if TASKS_EXT.exists() else []
     for i,task in enumerate(ext_tasks,1): #默认索引从1开始
         print(f"[扩展{i}/{len(ext_tasks)}] {task['id']} [{task['category']}] ...",end="",flush=True)
-        r=run_one(task)
+        r=run_one(task,filepilot_target)
         r["set"]="extension"
         results.append(r)
         mark="PASS" if r["passed"] else "FAIL"

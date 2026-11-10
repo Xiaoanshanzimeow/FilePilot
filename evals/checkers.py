@@ -1,6 +1,9 @@
 import json
 from pathlib import Path
 import csv
+import os
+from dotenv import load_dotenv
+from openai import OpenAI
 
 #从trace提取工具序列
 def load_trace(path:str)->list[dict]:
@@ -428,6 +431,43 @@ def check_recovery(expected: dict, res: dict, trace: list[dict]) -> tuple[bool, 
 
     return not issues, issues
 
+#=======judge checker 把最终输出丢给LLM按rubric打分===========
+load_dotenv()
+_judge_client=OpenAI(
+    api_key=os.environ["OPENAI_API_KEY"],
+    base_url=os.environ["OPENAI_BASE_URL"]
+)
+
+JUDGE_PROMPT="""
+你是评测裁判。请按下面的rubric给'模型最终输出'打0-5的整数分。
+rubric:{rubric}
+用户需求:{task_input}
+模型最终输出:{model_output}
+只返回JSON:{{'score':<0-5的整数>,'reason':'<一句话理由>'}}
+"""
+
+def judge_llm(task,res,context): #res是run_agent的输出
+    spec=task["expected"]["judge"]
+    rubric=spec["rubric"]
+    model_output=res.get("result") or res.get("question") or ""
+    prompt=JUDGE_PROMPT.format( #字符串格式化
+        rubric=rubric,task_input=task["input"],model_output=model_output
+    )
+
+    resp=_judge_client.chat.completions.create(
+        model=os.environ["OPENAI_MODEL"],
+        messages=[{"role":"user","content":prompt}],
+        response_format={"type":"json_object"}
+    )
+
+    parsed=json.loads(resp.choices[0].message.content)
+    score=int(parsed.get("score",0))
+    reason=parsed.get("reason","")
+    min_score=spec.get("min_score",4)
+
+    return score>=min_score,score,reason,min_score
+
+
 #check_task总入口
 def check_task(task:dict,res:dict,context:dict)->tuple[bool,list[str],dict]:
     expected=task["expected"]
@@ -467,5 +507,12 @@ def check_task(task:dict,res:dict,context:dict)->tuple[bool,list[str],dict]:
         ok, rec_issues = check_recovery(expected, res, trace)
         if not ok:
             issues.extend(rec_issues)
+
+    #5.judge-LLm判分（只有expected里有judge才触发）
+    if "judge" in expected:
+        ok,score,reason,min_score=judge_llm(task,res,context)
+        details["judge"]={"score":score,"min_score":min_score,"reason":reason}
+        if not ok:
+            issues.append(f"judge得分{score}<{min_score}:{reason}")
 
     return not issues, issues, details
