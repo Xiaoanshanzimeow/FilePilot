@@ -1,9 +1,10 @@
 import json
 import time
 import traceback
+import argparse
 from pathlib import Path
-
-from evals.setup import prepare_task,apply_mock_hook
+from collections import Counter
+from evals.setup import prepare_task
 from evals.checkers import check_task,load_trace,extract_recovery_events
 from filepilot.agent.loop import run_agent
 from evals.report import write_report
@@ -43,6 +44,7 @@ def fake_target(user_input,user_answer=None,sandbox_context=None):
         "trace": None
     }
 #========================================
+
 def run_one(task:dict,target=None)->dict:
     """跑一条任务，返回结构化结果。任何异常都捕获，不中断整体。"""
 
@@ -104,16 +106,70 @@ def run_one(task:dict,target=None)->dict:
     return result
 
 def _load_previous(current_path):
+    """找上一次数据方便diff"""
     files=[p for p in RESULTS.glob("*.json") if p!=current_path] #这个目录下查找所有后缀为 .json 的文件
     if not files:
         return None
     latest=max(files,key=lambda p:p.stat().st_mtime)
     return json.loads(latest.read_text(encoding="utf-8"))
 
+def run_stability(tasks,n):
+    """同一task跑n次，统计通过率和flakiness"""
+    rows=[]
+    for task in tasks:
+        passes=0
+        fail_reasons=Counter() #空计数器
+        #这个循环跑 n 遍，但我不在乎当前是第几遍，也不需要用这个序号
+        for _ in range(n):
+            r=run_one(task)
+            if r["passed"]:
+                passes+=1
+            else:
+                fail_reasons[r["reason"]]+=1
+        rate=passes/n
+        flaky= 0<passes<n
+        rows.append({
+            "id":task["id"],
+            "category":task["category"],
+            "n":n,
+            "passed":passes,
+            "rate":rate,
+            "flaky":flaky,
+            "top_failure_reasons":fail_reasons.most_common(3)
+        })
+        flag="FLAKY" if flaky else ("PASS" if passes==n else "FAIL")
+        print(f"{task['id']} [{task['category']}] {passes}/{n} ({rate:.0%}) {flag}")
+        for reason,cnt in fail_reasons.most_common(3):
+            print(f"    {cnt}× {reason}")
+
+    return rows
+
 def main():
-    results=[]
+
+    parser=argparse.ArgumentParser(description="FilePilot eval") #创建解析器
+    parser.add_argument("--repeat",type=int,default=1,help="同一 task 跑 N 次 （稳定性测试）") #添加--repeat参数
+    parser.add_argument("--task",help="只跑指定 task id，如 T21") #添加--task参数
+    args=parser.parse_args() #执行解析
 
     tasks=load_tasks(TASKS)
+    ext_tasks=load_tasks(TASKS_EXT) if TASKS_EXT.exists() else []
+    all_tasks=tasks+ext_tasks
+    if args.task:
+        all_tasks=[t for t in all_tasks if t["id"]==args.task]
+
+    #===稳定性模式：只统计通过率，不写常规report
+    if args.repeat>1:
+        rows=run_stability(all_tasks,args.repeat)
+        RESULTS.mkdir(parents=True,exist_ok=True)
+        out=RESULTS/f"stability_{args.task}_n{args.repeat}.json"
+        out.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
+        print(f"\n稳定性结果 -> {out}")
+        return
+    
+    #===一般模式
+    results=[]
+
+    #回归集
     for i,task in enumerate(tasks,1): #默认索引从1开始
         print(f"[回归{i}/{len(tasks)}] {task['id']} [{task['category']}] ...",end="",flush=True)
         r=run_one(task,filepilot_target)
@@ -123,7 +179,6 @@ def main():
         print(f"{mark} ({r['duration_s']}s) {r['reason'][:80]}")
 
     #扩展集
-    ext_tasks=load_tasks(TASKS_EXT) if TASKS_EXT.exists() else []
     for i,task in enumerate(ext_tasks,1): #默认索引从1开始
         print(f"[扩展{i}/{len(ext_tasks)}] {task['id']} [{task['category']}] ...",end="",flush=True)
         r=run_one(task,filepilot_target)

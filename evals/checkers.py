@@ -424,9 +424,16 @@ def check_recovery(expected: dict, res: dict, trace: list[dict]) -> tuple[bool, 
         break
 
     if not matched:
+        # 只提取关键的动作信息，绝不打印巨大字典
+        act_summary = []
+        for e in rec_events:
+            act = e.get("recovery_action") or (e.get("recovery") or {}).get("action")
+            err = e.get("error_type") or e.get("recovered_from")
+            act_summary.append({"error": err, "action": act})
+            
         issues.append(
             f"期望错误 {expected_error} 触发 {allowed_actions}，"
-            f"实际恢复事件 {rec_events}"
+            f"实际恢复动作: {act_summary}"
         )
 
     return not issues, issues

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "T21",
+    "category": "需澄清",
+    "n": 10,
+    "passed": 10,
+    "rate": 1.0,
+    "flaky": false,
+    "top_failure_reasons": []
+  }
+]
