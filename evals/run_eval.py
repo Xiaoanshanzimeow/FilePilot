@@ -6,6 +6,7 @@ from pathlib import Path
 from evals.setup import prepare_task,apply_mock_hook
 from evals.checkers import check_task,load_trace,extract_recovery_events
 from filepilot.agent.loop import run_agent
+from evals.report import write_report
 
 TASKS=Path("evals/tasks.jsonl")
 TASKS_EXT=Path("evals/tasks_ext.jsonl")
@@ -99,6 +100,13 @@ def run_one(task:dict,target=None)->dict:
     result["metrics"]=collect_metrics(res,passed,result["duration_s"])
     return result
 
+def _load_previous(current_path):
+    files=[p for p in RESULTS.glob("*.json") if p!=current_path] #这个目录下查找所有后缀为 .json 的文件
+    if not files:
+        return None
+    latest=max(files,key=lambda p:p.stat().st_mtime)
+    return json.loads(latest.read_text(encoding="utf-8"))
+
 def main():
     results=[]
 
@@ -126,6 +134,9 @@ def main():
     out=RESULTS/f"{version}.json"
     out.write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
 
+    previous=_load_previous(out)
+    write_report(results,previous)
+    
     #汇总
     print(f"\n结果已保存 -> {out}")
     print_summary(results)

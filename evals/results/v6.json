@@ -1,0 +1,802 @@
+[
+  {
+    "id": "T01",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 10.72,
+    "status": "done",
+    "trace_path": "logs/run_1794383370.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 3,
+      "latency_s": 10.72,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T02",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 5.11,
+    "status": "done",
+    "trace_path": "logs/run_1794383380.jsonl",
+    "details": {
+      "tools": [
+        "read_json"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 1,
+      "latency_s": 5.11,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T03",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 12.4,
+    "status": "done",
+    "trace_path": "logs/run_1794383385.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 3,
+      "latency_s": 12.4,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T04",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 9.75,
+    "status": "done",
+    "trace_path": "logs/run_1794383398.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 3,
+      "latency_s": 9.75,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T05",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 7.15,
+    "status": "done",
+    "trace_path": "logs/run_1794383408.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 2,
+      "latency_s": 7.15,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T06",
+    "category": "单步",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 7.99,
+    "status": "done",
+    "trace_path": "logs/run_1794383415.jsonl",
+    "details": {
+      "tools": [
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 2,
+      "latency_s": 7.99,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T07",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 26.42,
+    "status": "done",
+    "trace_path": "logs/run_1794383423.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 5,
+      "latency_s": 26.42,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T08",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 60.22,
+    "status": "done",
+    "trace_path": "logs/run_1794383449.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 5,
+      "latency_s": 60.22,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T09",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 12.36,
+    "status": "done",
+    "trace_path": "logs/run_1794383509.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 5,
+      "latency_s": 12.36,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T10",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 16.45,
+    "status": "done",
+    "trace_path": "logs/run_1794383522.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 4,
+      "latency_s": 16.45,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T11",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 14.94,
+    "status": "done",
+    "trace_path": "logs/run_1794383538.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 5,
+      "latency_s": 14.94,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T12",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 16.23,
+    "status": "done",
+    "trace_path": "logs/run_1794383553.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 7,
+      "latency_s": 16.23,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T13",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 11.62,
+    "status": "done",
+    "trace_path": "logs/run_1794383569.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 5,
+      "latency_s": 11.62,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T14",
+    "category": "多步依赖",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 12.68,
+    "status": "done",
+    "trace_path": "logs/run_1794383581.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "read_csv",
+        "clean",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 4,
+      "latency_s": 12.68,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T15",
+    "category": "坑数据",
+    "passed": false,
+    "reason": "error_type_in:期望['empty_file', 'csv_empty']，实际unrecoverable",
+    "duration_s": 4.81,
+    "status": "failed",
+    "trace_path": "logs/run_1794383594.jsonl",
+    "details": {
+      "tools": [
+        "read_csv"
+      ],
+      "first_turn_status": "failed"
+    },
+    "metrics": {
+      "correctness": 0,
+      "robustness": 0,
+      "cost_tool_calls": 1,
+      "latency_s": 4.81,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T16",
+    "category": "坑数据",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 13.3,
+    "status": "done",
+    "trace_path": "logs/run_1794383598.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "read_csv",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 4,
+      "latency_s": 13.3,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T17",
+    "category": "坑数据",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 6.3,
+    "status": "done",
+    "trace_path": "logs/run_1794383612.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 2,
+      "latency_s": 6.3,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T18",
+    "category": "坑数据",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 6.09,
+    "status": "done",
+    "trace_path": "logs/run_1794383618.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 2,
+      "latency_s": 6.09,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T19",
+    "category": "坑数据",
+    "passed": false,
+    "reason": "error_type_in:期望['invalid_input', 'not_a_list']，实际unrecoverable",
+    "duration_s": 10.85,
+    "status": "failed",
+    "trace_path": "logs/run_1794383624.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "read_json",
+        "read_csv",
+        "clean"
+      ],
+      "first_turn_status": "failed"
+    },
+    "metrics": {
+      "correctness": 0,
+      "robustness": 0,
+      "cost_tool_calls": 4,
+      "latency_s": 10.85,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T20",
+    "category": "坑数据",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 12.67,
+    "status": "done",
+    "trace_path": "logs/run_1794383635.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 3,
+      "latency_s": 12.67,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T21",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 0.73,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": [],
+      "first_turn_status": "need_clarification"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 0,
+      "latency_s": 0.73,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T22",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 1.27,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": [],
+      "first_turn_status": "need_clarification"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 0,
+      "latency_s": 1.27,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T23",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 0.75,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": [],
+      "first_turn_status": "need_clarification"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 0,
+      "latency_s": 0.75,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T24",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 0.9,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": [],
+      "first_turn_status": "need_clarification"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 0,
+      "latency_s": 0.9,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T25",
+    "category": "需澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 0.71,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": [],
+      "first_turn_status": "need_clarification"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 0,
+      "latency_s": 0.71,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T26",
+    "category": "需自纠错",
+    "passed": false,
+    "reason": "缺少工具顺序['read_csv']，实际[];error_reported:期望汇报错误，但模型输出：;error_type:没有工具调用;没有任何恢复动作",
+    "duration_s": 2.68,
+    "status": "need_clarification",
+    "trace_path": null,
+    "details": {
+      "tools": [],
+      "first_turn_status": "need_clarification"
+    },
+    "metrics": {
+      "correctness": 0,
+      "robustness": 0,
+      "cost_tool_calls": 0,
+      "latency_s": 2.68,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T27",
+    "category": "需自纠错",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 15.39,
+    "status": "done",
+    "trace_path": "logs/run_1794383655.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 4,
+      "latency_s": 15.39,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T28",
+    "category": "需自纠错",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 10.67,
+    "status": "done",
+    "trace_path": "logs/run_1794383670.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 4,
+      "latency_s": 10.67,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T29",
+    "category": "需自纠错",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 12.23,
+    "status": "done",
+    "trace_path": "logs/run_1794383681.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "clean",
+        "group_stats",
+        "write_file",
+        "write_file"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 5,
+      "latency_s": 12.23,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T30",
+    "category": "需自纠错",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 41.45,
+    "status": "done",
+    "trace_path": "logs/run_1794383693.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "write_file",
+        "write_file",
+        "read_csv",
+        "write_file",
+        "read_csv",
+        "clean",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 1,
+      "cost_tool_calls": 9,
+      "latency_s": 41.45,
+      "stability": null
+    },
+    "set": "regression"
+  },
+  {
+    "id": "T31",
+    "category": "多轮澄清",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 10.67,
+    "status": "done",
+    "trace_path": "logs/run_1794383735.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean",
+        "group_stats"
+      ],
+      "first_turn_status": "need_clarification"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 3,
+      "latency_s": 10.67,
+      "stability": null
+    },
+    "set": "extension"
+  },
+  {
+    "id": "TJ01",
+    "category": "开放质量",
+    "passed": true,
+    "reason": "ok",
+    "duration_s": 12.81,
+    "status": "done",
+    "trace_path": "logs/run_1794383745.jsonl",
+    "details": {
+      "tools": [
+        "read_csv",
+        "clean"
+      ],
+      "judge": {
+        "score": 4,
+        "min_score": 4,
+        "reason": "准确提到行数、字段、缺失与重复等关键特征且语言简洁，但将邮箱称为唯一标识与重复记录矛盾，推理有瑕疵。"
+      },
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 1,
+      "robustness": 0,
+      "cost_tool_calls": 2,
+      "latency_s": 12.81,
+      "stability": null
+    },
+    "set": "extension"
+  }
+]
