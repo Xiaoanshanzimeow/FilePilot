@@ -30,7 +30,7 @@ def stub_ok(user_input,user_answer=None,sandbox_context=None):
 
 def stub_fail(user_input,user_answer=None,sandbox_context=None):
     return {
-        "statue":"done",
+        "statue":"failed",
         "result":"模拟失败",
         "trace":None
     }
