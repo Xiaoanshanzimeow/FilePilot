@@ -1,0 +1,1 @@
+{"event": "tool_call", "tool": "read_csv", "ok": true, "metrics": {"rows": 12}, "data_len": 12}

@@ -61,6 +61,9 @@ def run_one(task:dict,target=None)->dict:
         "metrics":None
     }
 
+    res={} #防止exception时抛错
+    passed=False
+
     try:
         context=prepare_task(task)
 
@@ -136,7 +139,7 @@ def main():
 
     previous=_load_previous(out)
     write_report(results,previous)
-    
+
     #汇总
     print(f"\n结果已保存 -> {out}")
     print_summary(results)
