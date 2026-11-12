@@ -195,3 +195,15 @@ python -m evals.stubs
 | T15（empty.csv） | `error_type` 期望 `empty_file/csv_empty`，实际 `unrecoverable` |
 | T19（object.json） | `error_type` 期望 `invalid_input/not_a_list`，实际 `unrecoverable` |
 | T26（nonexistent.csv） | 没有工具调用 / 没有恢复动作（自纠错未触发） |
+
+---
+
+## 十、方法论（我怎么测一个输出不确定的系统）
+
+1. **确定性断言锁「对不对」**——工具序列、最终状态、落盘文件内容，不信任模型自报的「完成了」；
+2. **judge-LLM 评「质量好不好」**——自然度 / 遗漏 / 踩坑，按 rubric 打 0–5 分；
+3. **`--repeat N` 量化「稳不稳」**——通过率 + flaky 标志，把「时过时挂」变成可复述的数字；
+4. **对抗用例验「安全边界」**——路径穿越 / 注入 / 畸形数据，软防御（planner）+ 硬防御（沙箱）两层，该拦的拦住；
+5. **全维度进结构化报告 + 失败归因**——分类通过率、多维指标、失败 Top N、上一版 diff。
+
+> 一句话版：**确定性断言判对错，judge 判质量，repeat 判稳定，对抗判安全，报告汇总。**
