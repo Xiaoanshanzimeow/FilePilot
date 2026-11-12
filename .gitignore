@@ -6,3 +6,4 @@ output/
 data/tmp/
 .vscode/
 *.egg-info/
+logs/

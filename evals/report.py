@@ -57,3 +57,20 @@ def write_report(results,previous=None):
     RESULTS.mkdir(parents=True,exist_ok=True)
     md=render_report(results)+diff_with_previous(results,previous)
     (RESULTS/"report.md").write_text(md,encoding="utf-8")
+
+def render_stability(rows):
+    """把run_stability的rows渲染成markdown表"""
+    L=["# 稳定性测试报告\n"]
+    L.append("\n| task | 分类 | 通过 | 通过率 | flaky | 挂的常见原因 |")
+    L.append("|---|---|---|---|---|---|---|")
+    for r in rows:
+        top=";".join(f"{c}× {reason}"for reason,c in r["top_failure_reasons"][:2])
+        flag="√" if r["flaky"] else ("×" if r["passed"]==0 else "")
+        L.append(f"| {r['id']} | {r['category']} | {r['passed']}/{r['n']} | {r['rate']:.0%} | {flag} | {top or '-'} |")
+    flaky=[r for r in rows if r["flaky"]]
+    L.append(f"\nflaky用例：{len(flaky)}条 （{','.join(r['id'] for r in flaky) or '无'}）")
+    return "\n".join(L)
+
+def write_stability_report(rows):
+    RESULTS.mkdir(parents=True,exist_ok=True)
+    (RESULTS/"stability.md").write_text(render_stability(rows),encoding="utf-8")

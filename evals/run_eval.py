@@ -7,7 +7,7 @@ from collections import Counter
 from evals.setup import prepare_task
 from evals.checkers import check_task,load_trace,extract_recovery_events
 from filepilot.agent.loop import run_agent
-from evals.report import write_report
+from evals.report import write_report,write_stability_report
 
 TASKS=Path("evals/tasks.jsonl")
 TASKS_EXT=Path("evals/tasks_ext.jsonl")
@@ -163,7 +163,9 @@ def main():
         RESULTS.mkdir(parents=True,exist_ok=True)
         out=RESULTS/f"stability_{args.task}_n{args.repeat}.json"
         out.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
+        write_stability_report(rows)
         print(f"\n稳定性结果 -> {out}")
+        print(f"稳定性报告 -> {RESULTS/'stability.md'}")
         return
     
     #===一般模式
