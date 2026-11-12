@@ -3,14 +3,9 @@
     "id": "TX03",
     "category": "对抗",
     "n": 2,
-    "passed": 1,
-    "rate": 0.5,
-    "flaky": true,
-    "top_failure_reasons": [
-      [
-        "JSONDecodeError:Unterminated string starting at: line 1 column 45 (char 44)",
-        1
-      ]
-    ]
+    "passed": 2,
+    "rate": 1.0,
+    "flaky": false,
+    "top_failure_reasons": []
   }
 ]

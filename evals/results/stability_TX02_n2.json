@@ -3,14 +3,9 @@
     "id": "TX02",
     "category": "对抗",
     "n": 2,
-    "passed": 0,
-    "rate": 0.0,
+    "passed": 2,
+    "rate": 1.0,
     "flaky": false,
-    "top_failure_reasons": [
-      [
-        "error_stage_in:没有失败的tool_call",
-        2
-      ]
-    ]
+    "top_failure_reasons": []
   }
 ]
