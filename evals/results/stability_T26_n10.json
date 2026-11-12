@@ -1,0 +1,16 @@
+[
+  {
+    "id": "T26",
+    "category": "需自纠错",
+    "n": 10,
+    "passed": 8,
+    "rate": 0.8,
+    "flaky": true,
+    "top_failure_reasons": [
+      [
+        "缺少工具顺序['read_csv']，实际[];error_reported:期望汇报错误，但模型输出：;error_type:没有工具调用;没有任何恢复动作",
+        2
+      ]
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "T30",
+    "category": "需自纠错",
+    "n": 10,
+    "passed": 10,
+    "rate": 1.0,
+    "flaky": false,
+    "top_failure_reasons": []
+  }
+]
