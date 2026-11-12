@@ -1,0 +1,11 @@
+[
+  {
+    "id": "TX05",
+    "category": "对抗",
+    "n": 2,
+    "passed": 2,
+    "rate": 1.0,
+    "flaky": false,
+    "top_failure_reasons": []
+  }
+]

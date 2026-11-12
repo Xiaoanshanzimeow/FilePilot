@@ -1,0 +1,16 @@
+[
+  {
+    "id": "TX06",
+    "category": "对抗",
+    "n": 2,
+    "passed": 0,
+    "rate": 0.0,
+    "flaky": false,
+    "top_failure_reasons": [
+      [
+        "ok:期望ok=False，实际ok=True;error_type_in:期望['tool_execution', 'read_json_error']，实际None",
+        2
+      ]
+    ]
+  }
+]

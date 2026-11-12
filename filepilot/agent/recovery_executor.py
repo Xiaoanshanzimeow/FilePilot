@@ -94,7 +94,9 @@ def _execute_with_recovery(name,args,tool_context,tool_registry):
 
     elif decision.action=="retry":
         if tool_context.get("attempt",{}).get(name,0)<MAX_RETRIES:
-                recovered=tool_registry[name](**args)
+                retried=tool_registry[name](**args)
+                if retried.get("ok"):
+                    recovered=retried
 
     if recovered:
         recovered["metrics"]["recovered_from"]=error_type.value 

@@ -4,6 +4,5 @@ __pycache__/
 .pytest_cache/
 output/
 data/tmp/
-logs/
 .vscode/
 *.egg-info/

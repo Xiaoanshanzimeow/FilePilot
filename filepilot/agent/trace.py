@@ -36,7 +36,7 @@ class Tracer:
         }
 
         if entry["error_type"] == "unrecoverable":
-            details = (result.get("error") or {}).get("details") or {}
+            details = (result.get("error") or {}).get("detail") or {}
             if details.get("original_error"):
                 entry["error_type"] = details["original_error"]
 
