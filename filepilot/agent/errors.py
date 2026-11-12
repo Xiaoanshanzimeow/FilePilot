@@ -3,7 +3,7 @@ from enum import Enum
 class ErrorType(str, Enum):
     # 1. 文件与安全类 (File & Security)
     FILE_NOT_FOUND = "file_not_found"
-    FILE_EMPTY="file_empty"
+    FILE_EMPTY="empty_file"
     FILE_ENCODING="file_encoding"
     INVALID_FILENAME = "invalid_filename"
     SECURITY_ERROR = "security_error"
