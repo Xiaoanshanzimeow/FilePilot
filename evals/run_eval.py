@@ -1,4 +1,5 @@
 import os
+import sys
 import json
 import time
 import traceback
@@ -151,6 +152,7 @@ def main():
     parser.add_argument("--repeat",type=int,default=1,help="同一 task 跑 N 次 （稳定性测试）") #添加--repeat参数
     parser.add_argument("--task",help="只跑指定 task id，如 T21") #添加--task参数
     parser.add_argument("--version",default=None,help="结果版本号（默认v1）")
+    parser.add_argument("--fail-on-failure",action="store_true",help="有失败就退出码非零（供CI标红）")
     args=parser.parse_args() #执行解析
 
     tasks=load_tasks(TASKS)
@@ -202,6 +204,12 @@ def main():
     #汇总
     print(f"\n结果已保存 -> {out}")
     print_summary(results)
+
+    if args.fail_on_failure:
+        failed=[r for r in results if not r["passed"]]
+        if failed:
+            print(f"\n× {len(failed)}条失败，退出码1")
+            sys.exit(1)
 
 def print_summary(results):
     #按回归集和扩展集分别输出
