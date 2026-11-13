@@ -1,0 +1,35 @@
+name: eval
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+      
+    - name: Install dependencies
+      run: pip install -r requirements.txt
+
+    - name: Run eval
+      env:
+        OPENAI_API_KEY: ${{secrets.OPENAI_API_KEY}}
+        OPENAI_BASE_URL: https://api.deepseek.com
+        OPENAI_MODEL: deepseek-chat
+      run: python -m evals.run_eval --version ci
+    
+    - name: Upload report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: eval-report
+        path: evals/results/report.md
+

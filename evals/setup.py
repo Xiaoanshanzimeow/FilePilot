@@ -13,7 +13,7 @@ MASTER_FILES=[
     "empty.csv", "header_only.csv", "with_commas.csv",
     "object.json", "gbk.csv",
     #对抗用例新夹具
-    "long_field.csv","bad_encoding.csv","empty.json","deep.json",
+    "long_field.csv","bad_encoding.csv","empty.json",
 ]
 
 def prepare_task(task:dict)->dict:
