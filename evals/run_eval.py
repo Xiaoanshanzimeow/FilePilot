@@ -1,3 +1,4 @@
+import os
 import json
 import time
 import traceback
@@ -149,6 +150,7 @@ def main():
     parser=argparse.ArgumentParser(description="FilePilot eval") #创建解析器
     parser.add_argument("--repeat",type=int,default=1,help="同一 task 跑 N 次 （稳定性测试）") #添加--repeat参数
     parser.add_argument("--task",help="只跑指定 task id，如 T21") #添加--task参数
+    parser.add_argument("--version",default=None,help="结果版本号（默认v1）")
     args=parser.parse_args() #执行解析
 
     tasks=load_tasks(TASKS)
@@ -190,7 +192,7 @@ def main():
         print(f"{mark} ({r['duration_s']}s) {r['reason'][:80]}")
 
     RESULTS.mkdir(parents=True,exist_ok=True)
-    version=input("\n保存为哪个版本？（如v1） >").strip() or "v1"
+    version=args.version or os.environ.get("EVAL_VERSION") or "v1" #命令行 --version > 环境变量 EVAL_VERSION > 默认 v1
     out=RESULTS/f"{version}.json"
     out.write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
 
