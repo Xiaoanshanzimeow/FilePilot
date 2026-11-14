@@ -33,6 +33,7 @@ class Tracer:
             "args":_safe(args),
             "ok":result.get("ok"),
             "error_type":(result.get("error") or {}).get("type"),
+            "error_message":(result.get("error") or {}).get("message","")
         }
 
         if entry["error_type"] == "unrecoverable":
