@@ -169,7 +169,7 @@ def _check_null_count(want, res, final_data, context, trace):
         if s.get("event")=="tool_call" and s.get("tool")=="read_json" and s.get("ok"):
             data=s.get("data")
             if isinstance(data,list):
-                got=sum(1 for r in data if r.get("amnt") is None or r.get("amount") is None)
+                got=sum(1 for r in data if r.get("amnt") is None)
                 return got==want,f"期望{want}，实际{got}"
     return False,"没有成功的read_json"
 

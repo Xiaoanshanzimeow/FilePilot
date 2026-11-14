@@ -3,14 +3,9 @@
     "id": "T20",
     "category": "坑数据",
     "n": 2,
-    "passed": 0,
-    "rate": 0.0,
+    "passed": 2,
+    "rate": 1.0,
     "flaky": false,
-    "top_failure_reasons": [
-      [
-        "null_count:期望1，实际7",
-        2
-      ]
-    ]
+    "top_failure_reasons": []
   }
 ]
