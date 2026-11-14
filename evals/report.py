@@ -1,5 +1,6 @@
 from collections import Counter
 from pathlib import Path
+from evals.checkers import load_trace
 
 RESULTS=Path("evals/results")
 
@@ -7,6 +8,24 @@ def _metric(r,key,default=0):
     m=r.get("metrics") or {}
     v=m.get(key)
     return v if v is not None else default
+
+def attribution_from_trace(trace_path):
+    """从一条trace提取归隐链：哪一步，为什么挂，底层错是什么"""
+    if not trace_path:
+        return "(无trace)"
+    parts=[]
+    try:
+        for s in load_trace(trace_path):
+            if s.get("event")=="tool_call" and not s.get("ok"):
+                tool=s.get("tool")
+                err=s.get("error_type","?")
+                msg=s.get("error_message","")
+                rec=(s.get("recovery") or {}).get("action","无")
+                parts.append(f"{tool}({err}) {msg} [恢复：{rec}]")
+    except Exception:
+        return "(trace 解析失败)"
+    return ";".join(parts) or "(无失败步骤)"
+
 
 def render_report(results):
     L=["# FilePilot Eval 报告\n"]
@@ -39,9 +58,25 @@ def render_report(results):
         L.append(f"| 触发自纠错次数合计 |{rec_total}|")
 
     failures=[r for r in results if not r["passed"]]
-    L.append(f"\n## 失败原因 Top N （共{len(failures)}条失败）\n")
-    for reason,cnt in Counter(r["reason"] for r in failures).most_common(5):
-        L.append(f"- {cnt}× {reason[:80]}")
+    if failures:
+        L.append("\n## 失败归因\n")
+        for r in failures:
+            # attribution 返回的是用分号 ; 拼接的字符串
+            raw_attr = attribution_from_trace(r.get('trace_path'))
+            errors = [e.strip() for e in raw_attr.split(";") if e.strip()]
+            
+            L.append(f"### ❌ {r['id']} [{r['category']}]")
+            
+            if len(errors) == 1:
+                L.append(f"- **原因**：{errors[0]}")
+            elif len(errors) > 1:
+                # 把最后一次作为最终死因
+                L.append(f"- **最终死因**：{errors[-1]}")
+                L.append(f"- **重试经过**（共 {len(errors)-1} 次）：")
+                for i, err in enumerate(errors[:-1]):
+                    L.append(f"  {i+1}. {err}")
+            L.append("") # 加个空行，区分不同任务
+            
     return "\n".join(L)
 
 def diff_with_previous(current,previous):

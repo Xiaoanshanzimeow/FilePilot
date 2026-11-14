@@ -14,8 +14,8 @@
 
 | 指标 | 均值/合计 |
 |---|---|
-| 平均耗时 |10.50s|
-| 平均工具调用次数 |2.9|
+| 平均耗时 |8.38s|
+| 平均工具调用次数 |3.0|
 | 触发自纠错次数合计 |5|
 
 ## 扩展集:通过 8/8
@@ -29,14 +29,23 @@
 
 | 指标 | 均值/合计 |
 |---|---|
-| 平均耗时 |9.80s|
-| 平均工具调用次数 |1.6|
+| 平均耗时 |5.47s|
+| 平均工具调用次数 |1.5|
 | 触发自纠错次数合计 |0|
 
-## 失败原因 Top N （共1条失败）
+## 失败归因
 
-- 1× error_type_in:期望['invalid_input', 'not_a_list']，实际missing_field
+### ❌ T19 [坑数据]
+- **最终死因**：group_stats(missing_field) group_stats失败且无法自动恢复：字段缺失，尝试从表头找近似字段 [恢复：无]
+- **重试经过**（共 6 次）：
+  1. read_json(plan_violation) 步骤错误，当前是第2步，必须调用group_stats，但你调用了read_json [恢复：无]
+  2. group_stats(tool_execution_error) list index out of range [恢复：无]
+  3. group_stats(tool_execution_error) list index out of range [恢复：无]
+  4. group_stats(tool_execution_error) list index out of range [恢复：无]
+  5. group_stats(tool_execution_error) list index out of range [恢复：无]
+  6. read_json(plan_violation) 步骤错误，当前是第2步，必须调用group_stats，但你调用了read_json [恢复：无]
+
 ## 与上一版 diff
 
 - 新增失败：无
-- 新修复：['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08', 'T09', 'T10', 'T11', 'T12', 'T13', 'T14', 'T15', 'T16', 'T17', 'T18', 'T20', 'T21', 'T22', 'T23', 'T24', 'T25', 'T26', 'T27', 'T28', 'T29', 'T30']
+- 新修复：无

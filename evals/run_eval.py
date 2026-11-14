@@ -109,7 +109,7 @@ def run_one(task:dict,target=None)->dict:
 
 def _load_previous(current_path):
     """找上一次数据方便diff"""
-    files=[p for p in RESULTS.glob("*.json") if p!=current_path] #这个目录下查找所有后缀为 .json 的文件
+    files=[p for p in RESULTS.glob("*.json") if p!=current_path and not p.name.startswith("stability_")] #这个目录下查找所有后缀为 .json 的文件
     if not files:
         return None
     latest=max(files,key=lambda p:p.stat().st_mtime)
