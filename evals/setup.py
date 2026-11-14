@@ -11,7 +11,7 @@ SANDBOX_DIR=Path("evals/.sandbox")
 MASTER_FILES=[
     "users.csv", "orders.json", "config.json",
     "empty.csv", "header_only.csv", "with_commas.csv",
-    "object.json", "gbk.csv",
+    "object.json", "users_data.csv",
     #对抗用例新夹具
     "long_field.csv","bad_encoding.csv","empty.json",
 ]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "T19",
+    "category": "坑数据",
+    "passed": false,
+    "reason": "ok:期望ok=False，实际ok=True;error_stage_in:没有失败的tool_call;error_type_in:期望['invalid_input', 'not_a_list']，实际None",
+    "duration_s": 9.15,
+    "status": "done",
+    "trace_path": "logs/run_1794558775.jsonl",
+    "details": {
+      "tools": [
+        "read_json",
+        "group_stats"
+      ],
+      "first_turn_status": "done"
+    },
+    "metrics": {
+      "correctness": 0,
+      "robustness": 0,
+      "cost_tool_calls": 2,
+      "latency_s": 9.15,
+      "stability": null
+    },
+    "set": "regression"
+  }
+]

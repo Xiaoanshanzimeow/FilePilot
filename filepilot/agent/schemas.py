@@ -93,7 +93,7 @@ TOOLS = [
                     },
                     "value_field": {
                         "type": "string",
-                        "description": "agg=sum 时要求和值的字段，如 amount"
+                        "description": "聚合的字段名。请注意：如果你发现用户要求的字段名与数据中的不完全一致，**请原样保留用户的错别字或错误字段，不要自行纠正**，系统的底层会自动处理。"
                     }
                 },
                 "required": ["rows", "group_by", "agg"]

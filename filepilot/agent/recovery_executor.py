@@ -45,10 +45,13 @@ def _execute_with_recovery(name,args,tool_context,tool_registry):
             correct=detect_similar_field(name,args,missing,rows)
             if correct: #找到了
                 new_args={**args}
-                #如果缺失参数在required_fields里，替换它
+                #如果缺失参数是value_field--stats
+                if "value_field" in args and args["value_field"] == missing:
+                    new_args["value_field"] = correct
+                #如果缺失参数在required_fields里，替换它--clean
                 if "required_fields" in new_args and isinstance(new_args["required_fields"],list):
                     new_args["required_fields"]=[correct if f == missing else f for f in new_args["required_fields"]]
-                #如果缺失字段恰好也是去重字段，替换它
+                #如果缺失字段恰好也是去重字段，替换它--clean
                 if "dedupe_by" in args and args["dedupe_by"]==decision.payload["missing"]:
                     new_args["dedupe_by"]=correct
                 #新参数重试
@@ -99,7 +102,6 @@ def _execute_with_recovery(name,args,tool_context,tool_registry):
                     recovered=retried
 
     if recovered:
-        recovered["metrics"]["recovered_from"]=error_type.value 
         """
         # 如果你打印 error_type 本身：
         # 输出：ErrorType.FILE_NOT_FOUND
@@ -107,7 +109,11 @@ def _execute_with_recovery(name,args,tool_context,tool_registry):
         # 如果你打印 error_type.value：
         # 输出：file_not_found
         """
-        recovered["metrics"]["recovery_action"]=decision.action
+        recovered["recovery"]={
+            "action":decision.action,
+            "recovered_from":error_type.value,
+            "reason":f"自愈成功，动作{decision.action}"
+        }
         return recovered
     
     #自愈失败，交给大模型处理

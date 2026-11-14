@@ -159,6 +159,8 @@ def main():
     ext_tasks=load_tasks(TASKS_EXT) if TASKS_EXT.exists() else []
     all_tasks=tasks+ext_tasks
     if args.task:
+        tasks = [t for t in tasks if t["id"] == args.task]
+        ext_tasks = [t for t in ext_tasks if t["id"] == args.task]
         all_tasks=[t for t in all_tasks if t["id"]==args.task]
 
     #===稳定性模式：只统计通过率，不写常规report

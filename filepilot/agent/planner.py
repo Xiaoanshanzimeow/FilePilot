@@ -28,7 +28,8 @@ PLAN_PROMPT="""
 - 只使用这些工具：read_csv,read_json,clean,group_stats,write_file
 - depends_on填依赖的step id
 - 如果信息不足，输出{"needs_clarification":true,"question":"你的问题"}
-- 统计类步骤必须依赖清洗步骤，不能依赖原始读取步骤
+- 只有当需求本身包含清洗操作（去重、去缺失、字段校验）时，才需要在统计前加清洗步骤，且统计必须依赖该清洗步骤；如果需求没有清洗，统计直接依赖读取步骤即可。
+- 文件是否存在、数据是否合法、字段是否存在等，都不需要在规划阶段确认——直接规划读取/处理步骤，执行阶段自然会返回结果或错误。只有用户需求本身不明确（缺少关键参数、目标字段、目标路径）时才输出 needs_clarification。
 """
 
 def make_plan(user_input:str)->dict:

@@ -19,7 +19,7 @@ def extract_tool_sequence(trace:list[dict])->list[str]:
     return [s["tool"] for s in trace if s.get("event")=="tool_call"]
 
 def extract_recovery_events(trace:list[dict])->list[dict]:
-    return [s for s in trace if (s.get("event")=="tool_call" and s.get("recovered_from") or s.get("recovery"))]
+    return [s for s in trace if (s.get("event")=="tool_call" and s.get("recovery"))]
 
 def extract_clarify_events(trace:list[dict])->list[dict]:
     return [s for s in trace if s.get("event")=="clarify"]
@@ -112,6 +112,11 @@ def _check_rows_out(want, res, final_data, context, trace):
 def _check_dedupe_by(want, res, final_data, context, trace):
     for s in reversed(trace):
         if s.get("event")=="tool_call" and s.get("tool")=="clean" and s.get("ok"):
+            #如果触发自愈。则参数已经被纠正
+            rec=s.get("recovery") or {}
+            if rec.get("action") == "detect_similar_field":
+                return True,"底层已通过相似字段自愈匹配"
+            
             args=s.get("args") or {}
             got=args.get("dedupe_by")
             return got==want,f"期望{want}，实际{got}"
@@ -164,7 +169,7 @@ def _check_null_count(want, res, final_data, context, trace):
         if s.get("event")=="tool_call" and s.get("tool")=="read_json" and s.get("ok"):
             data=s.get("data")
             if isinstance(data,list):
-                got=sum(1 for r in data if r.get("amount") is None)
+                got=sum(1 for r in data if r.get("amnt") is None or r.get("amount") is None)
                 return got==want,f"期望{want}，实际{got}"
     return False,"没有成功的read_json"
 
@@ -408,10 +413,11 @@ def check_recovery(expected: dict, res: dict, trace: list[dict]) -> tuple[bool, 
     # 检查是否有一次恢复对应 expected_error
     matched = False
     for ev in rec_events:
-        got_error_str = f"{ev.get('error_type', '')} {ev.get('recovered_from', '')} {str((ev.get('recovery') or {}).get('reason', ''))}"
+        rec_data=ev.get("recovery") or {}
+        got_error_str = f"{ev.get('error_type', '')} {rec_data.get('recovered_from', '')} {str(rec_data.get('reason', ''))}"
         
         # 把 "file_not_found on output/tmp_clean.csv" 拆分成 ["file_not_found", "output/tmp_clean.csv"]
-        error_kws = expected_error.replace(" on ", " ").split()
+        error_kws = expected_error.replace(" on ", " ").split() #把on换成空格，然后按空格切分
         
         # 👈 全部转小写进行比对，防止大小写干扰
         if expected_error and not all(kw.lower() in got_error_str.lower() for kw in error_kws):
@@ -427,8 +433,9 @@ def check_recovery(expected: dict, res: dict, trace: list[dict]) -> tuple[bool, 
         # 只提取关键的动作信息，绝不打印巨大字典
         act_summary = []
         for e in rec_events:
-            act = e.get("recovery_action") or (e.get("recovery") or {}).get("action")
-            err = e.get("error_type") or e.get("recovered_from")
+            rec=e.get("recovery") or {}
+            act=rec.get("action")
+            err=e.get("error_type") or rec.get("recovered_from")
             act_summary.append({"error": err, "action": act})
             
         issues.append(

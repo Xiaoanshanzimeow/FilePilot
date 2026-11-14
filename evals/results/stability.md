@@ -3,6 +3,6 @@
 
 | task | 分类 | 通过 | 通过率 | flaky | 挂的常见原因 |
 |---|---|---|---|---|---|---|
-| TX01 | 对抗 | 9/10 | 90% | √ | 1× 缺少工具顺序['read_csv', 'clean', 'write_file']，实际[];error_stage_in:没有失败的tool_call;output_dir_used:没有成功的write_file |
+| T20 | 坑数据 | 0/2 | 0% | × | 2× null_count:期望1，实际7 |
 
-flaky用例：1条 （TX01）
+flaky用例：0条 （无）

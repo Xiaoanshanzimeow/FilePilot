@@ -46,6 +46,7 @@ ERROR_MAP = {
     
     # ============ cleaners.py ============
     "invalid_input": ErrorType.INVALID_INPUT,
+    "not_a_list": ErrorType.INVALID_INPUT,
     "missing_field": ErrorType.MISSING_FIELD,
     
     # ============ stats.py ============

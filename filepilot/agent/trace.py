@@ -58,11 +58,6 @@ class Tracer:
         rec=result.get("recovery")
         if rec:
             entry["recovery"]=rec
-        metrics=result.get("metrics") or {}
-        if metrics.get("recovered_from"):
-            entry["recovered_from"]=metrics["recovered_from"]
-        if metrics.get("recovery_action"):
-            entry["recovery_action"] = metrics["recovery_action"]
         self.steps.append(entry)
         self._write_to_disk(entry)
 
