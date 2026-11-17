@@ -94,7 +94,7 @@ def search_documentation(state:EmailState)->Command[Literal["draft_response"]]:
     ##搜索
     return Command(
         update={
-            "search_result":[f"Docs related to {topic}"]
+            "search_results":[f"Docs related to {topic}"]
         },
         goto="draft_response"
     )
@@ -191,8 +191,8 @@ workflow.add_node("human_review",human_review)
 workflow.add_node("send_reply",send_reply)
 
 workflow.add_edge(START,"read_email")
-workflow("read_email","claddify_intent")
-workflow("send_reply",END)
+workflow.add_edge("read_email","classify_intent")
+workflow.add_edge("send_reply",END)
 ###其他边在内部command里
 
 ##持久化操作---保存 Graph 执行过程中的状态和检查点
