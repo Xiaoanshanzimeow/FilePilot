@@ -27,11 +27,15 @@ graph.add_edge("mock_llm",END)
 
 #======以上都在定义图结构，下面把图编译成可执行对象=====
 #6.编译图
-graph.compile()
+graph=graph.compile()
 
 #7.执行图
-graph.invoke({
-    "message":[
+final_state=graph.invoke({
+    "messages":[
         {"role":"user","content":"hi"}
     ]
 })
+
+for f in final_state["messages"]:
+    f.pretty_print()
+

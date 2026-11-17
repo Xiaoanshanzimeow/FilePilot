@@ -56,6 +56,8 @@ from typing_extensions import TypedDict,Annotated #定义字典的结构和字�
 import operator #提供运算操作
 
 ##状态结构---消息记录+LLM调用次数
+###langgraph自带MessagesState类，这里是重写
+####langgraph自带的MessagesState可以理解为class MessagesState(TypedDict):    messages: Annotated[list[AnyMessage], add_messages]
 class MessagesState(TypedDict):
     messages: Annotated[list[AnyMessage],operator.add] #消息列表；字段更新规则--追加
     llm_calls: int #LLM调用次数
@@ -164,4 +166,15 @@ for m in final_state["messages"]:
 1.每个节点执行完后，graph自动按return的key更新state
 2.节点返回的是 State 的局部更新，不是必须返回整个 State。
 3.在 LangChain 中使用 @tool 装饰器定义工具时，框架必须获取该工具的描述（description）
+"""
+
+"""
+Build with the Graph API
+1.Define shared state:what data nodes share and how updates merge---定义state时不仅要考虑包含哪些字段，还要考虑字段更新规则
+2.Choose control flow:(1)Sequence (2)Branch--add_conditional_edges() (3)Parallel---fan-in/fan-out---reducers:operator.add (4)Loop
+3.Decide if you need Send or Command:
+    1)Send:When you must run the same node once per item, each with its own input, and the item count is only known at runtime.
+    2)Command:When one step must both update state and choose the next node, resume after an interrupt, or update state from a tool.
+4.Configure nodes as needed:(1)RetryPolicy/timeout (2)Error handler/Graph-wide node defaults (3)Caching (4)Runtime context or config:State 管理流程中的数据，Runtime Context 提供本次运行所需的外部信息。
+5.Visualize the graph
 """
